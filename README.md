@@ -1,25 +1,25 @@
-# 方寸 · Cove
+**English** | [简体中文](README.zh-CN.md)
 
-一个极简的本地待办 / 四象限 / 速记 App，带三个可缩放的桌面小组件。没有账号、没有网络、没有广告，数据只存在本机。
+# Cove · 方寸
 
-- 版本：2.0（versionCode 11）
-- 平台：Android 8.0+（minSdk 26，targetSdk 34）
-- 包名：`com.cove.todo`
-- 许可证：[MIT](LICENSE)
+**A square inch of calm for your day.** Local-first to-dos, Eisenhower quadrants and quick notes — with three home-screen widgets that keep up with you. No account, no network, no noise.
 
-> **从 1.x 升级请先卸载旧版**：2.0 起包名改为 `com.cove.todo`，与旧版数据不互通。旧版本需要卸载后重新安装，并在桌面重新添加三个小组件（旧的组件会失效）。
+![platform](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![version](https://img.shields.io/badge/version-2.0-4A6591)
+![license](https://img.shields.io/badge/license-MIT-blue)
+![package](https://img.shields.io/badge/com.cove.todo-2F4858)
 
-## 截图
+## Screenshots
 
-| 待办 | 四象限 | 笔记 |
+| To-do | Quadrants | Notes |
 | --- | --- | --- |
 | <img src="docs/screenshots/app-todo-light.png" width="240"> | <img src="docs/screenshots/app-quadrant-light.png" width="240"> | <img src="docs/screenshots/app-notes-light.png" width="240"> |
 
-| 深色主题 | English |
+| Dark | English |
 | --- | --- |
 | <img src="docs/screenshots/app-todo-dark.png" width="240"> | <img src="docs/screenshots/app-todo-en.png" width="240"> |
 
-桌面小组件（待办 / 四象限 / 笔记）：
+On the home screen — To-do, Quadrants, Notes:
 
 <p>
 <img src="docs/screenshots/widget-todo.png" width="420">
@@ -31,78 +31,101 @@
 <img src="docs/screenshots/widget-notes.png" width="220">
 </p>
 
-## 功能
+## Why it feels different
 
-- **待办**：勾选完成；完成的条目自动沉底（未完成在上、已完成在下）；取消勾选会回到原来的位置
-- **排序**：按住右侧 ≡ 上下拖动排序，只支持未完成项；已完成项没有拖动手柄，也不会被拖进未完成区
-- **四象限**：重要 / 紧急四格，长按待办可归入或移出象限；点区块直接进入 App 对应页并高亮
-- **笔记**：整页多行编辑，首行作标题、其余作摘要，显示行数与字数；有改动时返回会二次确认
-- **桌面小组件**：待办、四象限、笔记三个组件，均可缩放；按实际高度自动决定显示条数，放不下的条目用 `+N` 提示，不缩小字号硬塞
-- **配色**：浅色 / 深色两套，App 与三个组件共用同一份设置
-- **语言**：默认跟随系统，也可在 App 内手动切换「跟随系统 / 中文 / English」，App 文案、对话框、提示与组件文案同步切换；中英文资源一一对应（含数量相关的单复数）
-- **数据**：全部保存在本机 SharedPreferences（JSON），覆盖安装不丢
+- **Everything is instant.** No login, no spinner, no cloud round-trip. Open it and type.
+- **Nothing leaves the device.** The app has no network permission at all — your list is a file on your phone.
+- **Finished work gets out of the way.** Completed items sink to the bottom, still in reach, never in the way.
+- **Widgets that respect space.** They count their own pixels: more rows when there's room, `+N` when there isn't.
+- **Two languages, one switch.** Chinese or English, in-app, applied to the widgets too.
 
-## 构建
+## Features
 
-不需要 Gradle / Android Studio，直接用 Android SDK 命令行工具打包（Windows + PowerShell）。
+- ✅ **To-do** — check things off; done items sink below unfinished ones; uncheck and an item returns exactly where it was.
+- ↔️ **Order by hand** — hold `≡` and drag. Only unfinished items move, so ordering never fights your history.
+- 🧭 **Eisenhower quadrants** — long-press a to-do to file it under Important / Urgent; tap a quadrant in the widget to jump straight there.
+- 📝 **Notes** — full-page editor, first line as the title, live line & character counts, a guard before you lose edits.
+- 🧩 **Three resizable widgets** — To-do (4×2), Quadrants (4×3), Notes (2×3); each one lays itself out for the space it gets.
+- 🌗 **Light & dark** — one palette shared by the app and every widget.
+- 🌍 **Chinese & English** — follows the system, or choose a language inside the app; counts use proper plurals.
+- 💾 **Survives updates** — plain local storage, so reinstalling over the top keeps every item and note.
 
-依赖：
+## Install
 
-- JDK 17（脚本里默认使用 `C:\Program Files\Microsoft\jdk-17.0.21.103-hotspot`）
-- Android SDK：`build-tools;35.0.0`、`platforms;android-35`（脚本里默认使用 `C:\Android\sdk`）
+1. Grab `Cove-2.0-debug.apk` from [Releases](../../releases) (or build it yourself, below).
+2. Install it:
 
-路径都在 [build.ps1](build.ps1) 顶部，改成自己机器上的路径即可：
+```powershell
+adb install -r Cove-2.0-debug.apk
+```
+
+3. Open Cove once, then long-press the home screen → **Widgets** → add **To-do**, **Quadrants** or **Notes**.
+
+> Coming from 1.x? Version 2.0 ships under a new application id (`com.cove.todo`). Uninstall the old build, install 2.0, and add the three widgets again.
+
+## Build
+
+No Gradle, no Android Studio — just the Android SDK command line. Requirements: **JDK 17**, `build-tools;35.0.0`, `platforms;android-35`.
+
+Point the build at your SDK and JDK in one of two ways:
+
+```powershell
+# A) a git-ignored local file
+#    build.local.ps1
+#    $sdk = 'C:\Android\sdk'
+#    $javaHome = 'C:\Program Files\...\jdk-17'
+
+# B) environment variables
+$env:ANDROID_SDK_ROOT = 'C:\Android\sdk'
+$env:JAVA_HOME = 'C:\Program Files\...\jdk-17'
+```
+
+Then:
 
 ```powershell
 cd Cove
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-产物：`dist/Cove-2.0-debug.apk`（首次构建会自动生成 `debug.keystore` 并用它签名）。
+Output: `dist/Cove-2.0-debug.apk` (a `debug.keystore` is generated on first build and reused).
 
-安装：
+> Bumping the version means three edits: `versionCode`/`versionName` in `AndroidManifest.xml`, `--version-code`/`--version-name` and the output name in `build.ps1`, and the APK path in `install.ps1`.
 
-```powershell
-adb install -r dist\Cove-2.0-debug.apk
-# 或
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-> 改版本号需要同时改三处：`AndroidManifest.xml` 的 `versionCode/versionName`、`build.ps1` 的 `--version-code/--version-name` 与输出文件名、`install.ps1` 里的 APK 路径。
-
-## 目录结构
+## Project structure
 
 ```
 Cove/
 ├─ app/src/main/
 │  ├─ java/com/cove/todo/
-│  │  ├─ MainActivity.java          待办 / 四象限 / 笔记三个页面（含拖动排序）
-│  │  ├─ NoteEditorActivity.java    笔记整页编辑
-│  │  ├─ TodoStore.java             本地数据（待办、笔记、配色、语言）
-│  │  ├─ WidgetCore.java            配色、三个小组件的 RemoteViews 渲染
-│  │  ├─ Lang.java                  语言包装（跟随系统 / 中文 / English）
-│  │  ├─ TodoWidgetProvider.java    待办小组件
-│  │  ├─ QuadrantWidgetProvider.java四象限小组件
-│  │  └─ NotesWidgetProvider.java   笔记小组件
-│  ├─ res/layout/                   App 三个页面、笔记编辑页、组件与预览布局
-│  ├─ res/values/                   中文文案、颜色、主题
-│  ├─ res/values-en/                英文文案
-│  ├─ res/drawable/, res/mipmap-*/  图标与背景
+│  │  ├─ MainActivity.java           to-do / quadrants / notes, incl. drag-to-reorder
+│  │  ├─ NoteEditorActivity.java     full-page note editor
+│  │  ├─ TodoStore.java              local data: items, notes, palette, language
+│  │  ├─ WidgetCore.java             palette + RemoteViews rendering for all widgets
+│  │  ├─ Lang.java                   per-app locale wrapper (system / 中文 / English)
+│  │  ├─ TodoWidgetProvider.java
+│  │  ├─ QuadrantWidgetProvider.java
+│  │  └─ NotesWidgetProvider.java
+│  ├─ res/layout/                    three pages, note editor, widgets + previews
+│  ├─ res/values/                    Chinese strings, colors, theme
+│  ├─ res/values-en/                 English strings
+│  ├─ res/drawable/, res/mipmap-*/   adaptive icon, backgrounds, checks
 │  └─ AndroidManifest.xml
-├─ build.ps1                        命令行构建脚本
-├─ install.ps1                      安装脚本
-├─ docs/screenshots/                README 里引用的截图（App 界面与三个组件）
-├─ dist/                            构建产物（不入库）
-├─ LICENSE / README.md / .gitignore
+├─ build.ps1                         command-line build
+├─ install.ps1                       install helper
+├─ docs/screenshots/                 images used above
+├─ dist/                             build output (git-ignored)
+└─ LICENSE / README.md / README.zh-CN.md
 ```
 
-## 已知限制
+## Under the hood
 
-- 只有 debug 签名，没有 release 签名配置，不适合直接上架
-- 小组件是 RemoteViews 静态列表，不能滚动；超出部分只显示 `+N`，需要点进 App 查看
-- 小组件的最终尺寸由桌面决定：如果桌面把它压到 1~2 列宽，象限标签会按系统规则省略（App 内的四分页不受影响）
-- App 内切换语言后：App 界面立即生效，桌面组件要等一次刷新（打开 App 会自动刷新一次）；桌面「添加小组件」里的组件名仍跟随系统语言
-- 深色 / 浅色只在 App 内选择，不跟随系统深色模式
-- 拖动排序只支持未完成项；四象限页里已完成的条目仍会显示（组件里不显示已完成）
-- 数据只存本机，没有导入 / 导出与云同步；卸载会清空数据（系统备份开启时由系统负责恢复）
-- 只做了简体中文与英文两套文案
+- **Pure Java, zero runtime dependencies** — three activities, three widget providers, one store; no Jetpack, no Gradle plugin.
+- **Order is data, not layout** — the stored list never changes when you tick something off; the UI renders a stable partition, so unchecking restores the original position for free.
+- **Widgets budget their pixels** — each widget measures its cell height, decides how many rows fit, and reports the rest as `+N`; text size never shrinks to force content in.
+- **One palette for everything** — the app and all three widgets read the same four surface colors, so dark mode is a single switch.
+- **Adaptive icon** — vector background, foreground and monochrome layer, plus five legacy PNG densities for older launchers.
+- **i18n** — `values/` and `values-en/` kept key-for-key in sync, `<plurals>` for counts, and the chosen language wrapped into the context at `attachBaseContext`.
+
+## License
+
+[MIT](LICENSE) © 2026 Cove

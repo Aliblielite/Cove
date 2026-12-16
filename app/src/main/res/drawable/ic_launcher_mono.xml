@@ -1,21 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
-    android:viewportHeight="108">
+    android:viewportHeight="108">    <!-- 极简几何：2×2 方寸格，左上角填实 -->
     <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M39.6,35 H46.4 A4.6,4.6 0 0 1 51,39.6 V46.4 A4.6,4.6 0 0 1 46.4,51 H39.6 A4.6,4.6 0 0 1 35,46.4 V39.6 A4.6,4.6 0 0 1 39.6,35 Z" />    <path
         android:fillColor="#00000000"
-        android:pathData="M40,33 H70 A10,10 0 0 1 80,43 V66 A10,10 0 0 1 70,76 H40 A10,10 0 0 1 30,66 V43 A10,10 0 0 1 40,33 Z"
+        android:pathData="M61.6,36.2 H68.4 A3.4,3.4 0 0 1 71.8,39.6 V46.4 A3.4,3.4 0 0 1 68.4,49.8 H61.6 A3.4,3.4 0 0 1 58.2,46.4 V39.6 A3.4,3.4 0 0 1 61.6,36.2 Z"
         android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6" />
-    <path
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round" />    <path
         android:fillColor="#00000000"
-        android:pathData="M41,55L50,64L68,45"
+        android:pathData="M39.6,58.2 H46.4 A3.4,3.4 0 0 1 49.8,61.6 V68.4 A3.4,3.4 0 0 1 46.4,71.8 H39.6 A3.4,3.4 0 0 1 36.2,68.4 V61.6 A3.4,3.4 0 0 1 39.6,58.2 Z"
         android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6.5" />
-</vector>
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round" />    <path
+        android:fillColor="#00000000"
+        android:pathData="M61.6,58.2 H68.4 A3.4,3.4 0 0 1 71.8,61.6 V68.4 A3.4,3.4 0 0 1 68.4,71.8 H61.6 A3.4,3.4 0 0 1 58.2,68.4 V61.6 A3.4,3.4 0 0 1 61.6,58.2 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round" /></vector>

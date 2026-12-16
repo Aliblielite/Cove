@@ -2,10 +2,18 @@
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
-$sdk = 'C:\Android\sdk'
+
+# 本机路径不写进仓库：优先读 build.local.ps1（已在 .gitignore 里），其次读环境变量
+$localConfig = Join-Path $root 'build.local.ps1'
+if (Test-Path $localConfig) { . $localConfig }
+if (-not $sdk -and $env:ANDROID_SDK_ROOT) { $sdk = $env:ANDROID_SDK_ROOT }
+if (-not $sdk -and $env:ANDROID_HOME) { $sdk = $env:ANDROID_HOME }
+if (-not $javaHome -and $env:JAVA_HOME) { $javaHome = $env:JAVA_HOME }
+if (-not $sdk) { throw '未找到 Android SDK：设置 ANDROID_SDK_ROOT，或在 build.local.ps1 里写 $sdk = ''C:\Android\sdk''' }
+if (-not $javaHome) { throw '未找到 JDK：设置 JAVA_HOME，或在 build.local.ps1 里写 $javaHome = ''...\jdk-17''' }
+
 $buildTools = Join-Path $sdk 'build-tools\35.0.0'
 $androidJar = Join-Path $sdk 'platforms\android-35\android.jar'
-$javaHome = 'C:\Program Files\Microsoft\jdk-17.0.21.103-hotspot'
 
 $env:JAVA_HOME = $javaHome
 $env:PATH = (Join-Path $javaHome 'bin') + ';' + $env:PATH
