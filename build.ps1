@@ -1,4 +1,4 @@
-# 直接用 Android SDK 命令行工具构建 APK（不依赖 Gradle / Android Studio）
+﻿# 直接用 Android SDK 命令行工具构建 APK（不依赖 Gradle / Android Studio）
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
@@ -37,8 +37,8 @@ Write-Host '[2/7] aapt2 link 生成资源 APK 与 R.java'
     --java $genDir `
     --min-sdk-version 26 `
     --target-sdk-version 34 `
-    --version-code 10 `
-    --version-name '1.9' `
+    --version-code 11 `
+    --version-name '2.0' `
     (Join-Path $work 'res.zip')
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link 失败' }
 
@@ -81,7 +81,7 @@ if (-not (Test-Path $ks)) {
         -dname 'CN=Android Debug,O=Android,C=US' | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'keytool 失败' }
 }
-$apk = Join-Path $dist 'MiTodo-1.9-debug.apk'
+$apk = Join-Path $dist 'Cove-2.0-debug.apk'
 & (Join-Path $buildTools 'apksigner.bat') sign `
     --ks $ks --ks-key-alias androiddebugkey `
     --ks-pass pass:android --key-pass pass:android `

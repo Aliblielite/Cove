@@ -1,8 +1,8 @@
-# 连接手机后运行本脚本即可安装（需开启「开发者选项 → USB 调试」）
+﻿# 连接手机后运行本脚本即可安装（需开启「开发者选项 → USB 调试」）
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
-$apk = Join-Path $root 'dist\MiTodo-1.9-debug.apk'
+$apk = Join-Path $root 'dist\Cove-2.0-debug.apk'
 $adb = 'C:\Android\sdk\platform-tools\adb.exe'
 if (-not (Test-Path $adb)) { $adb = 'adb' }
 
@@ -23,5 +23,5 @@ Write-Host ("发现设备: " + ($devices -join ', '))
 & $adb install -r $apk
 if ($LASTEXITCODE -ne 0) { throw 'adb install 失败' }
 
-& $adb shell am start -n com.mitodo/.MainActivity | Out-Null
+& $adb shell am start -n com.cove.todo/.MainActivity | Out-Null
 Write-Host '安装完成，已在手机上打开「方寸」App。'

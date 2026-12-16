@@ -1,4 +1,4 @@
-package com.mitodo;
+package com.cove.todo;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -40,7 +40,7 @@ public final class TodoStore {
         }
     }
 
-    private static final String PREF = "mitodo";
+    private static final String PREF = "cove";
     private static final String KEY_ITEMS = "items";
     private static final String KEY_NOTES = "notes";
     private static final String KEY_NEXT_ID = "next_id";

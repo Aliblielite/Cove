@@ -1,4 +1,4 @@
-package com.mitodo;
+package com.cove.todo;
 
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;

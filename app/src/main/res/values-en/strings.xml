@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MiTodo</string>
+    <string name="app_name">Cove</string>
     <string name="widget_name_todo">To-do</string>
     <string name="widget_name_quadrant">Quadrants</string>
     <string name="widget_name_notes">Notes</string>
     <string name="widget_title">To-do</string>
     <string name="widget_empty">No to-dos yet\nTap here to add one</string>
-    <string name="widget_desc">Tap to complete, saved on this device</string>
-    <string name="quad_title">Quadrants</string>
+    <string name="widget_desc">Tap to complete, saved locally</string>
+    <string name="quad_title">Priorities</string>
     <string name="quad_1">Important · Urgent</string>
     <string name="quad_2">Important · Not urgent</string>
     <string name="quad_3">Urgent · Not important</string>
@@ -26,7 +26,7 @@
     <string name="note_editor_edit">Edit note</string>
     <string name="hint_note_body">Write something…</string>
     <string name="note_delete">Delete this note</string>
-    <string name="note_meta">%1$d lines · %2$d chars</string>
+    <string name="note_meta">Lines: %1$d · Chars: %2$d</string>
     <string name="note_empty_skip">Nothing to save</string>
     <string name="note_discard_title">Discard changes?</string>
     <string name="note_discard_message">This note has unsaved changes.</string>
@@ -35,19 +35,16 @@
     <string name="choose_quadrant">Which quadrant does this to-do belong to?</string>
     <string name="save">Save</string>
     <string name="hint_todo">What needs doing?</string>
-    <string name="hint_note">Jot something down?</string>
     <string name="empty_hint">No to-dos yet. Tap “Add to-do” below.</string>
     <string name="empty_notes">No notes yet. Tap “Add note” below.</string>
     <string name="summary_empty">What’s on today?</string>
     <string name="summary">%1$d of %2$d done</string>
-    <string name="add">Add</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="delete_confirm">Delete “%1$s”?</string>
     <string name="delete_note_confirm">Delete this note?</string>
     <string name="assign_quadrant">Move to quadrant</string>
-    <string name="quadrant_none">No quadrant</string>
-    <string name="theme_label">Theme</string>
+    <string name="quadrant_none">Remove from quadrant</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="cd_add">Add</string>
@@ -63,8 +60,14 @@
     <string name="drag_handle">≡</string>
     <string name="empty_dash">—</string>
     <string name="widget_more">+%1$d</string>
-    <string name="widget_quad_total">%1$d items</string>
-    <string name="widget_notes_count">%1$d notes</string>
+    <plurals name="widget_quad_total">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="widget_notes_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
     <string name="language_label">Language</string>
     <string name="language_system">Follow system</string>
     <string name="language_zh">中文</string>

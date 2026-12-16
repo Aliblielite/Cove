@@ -1,4 +1,4 @@
-package com.mitodo;
+package com.cove.todo;
 
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
@@ -6,8 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
-/** 四象限小组件：四个区各显示未完成数量与第一条内容，点击进入 App。 */
-public class QuadrantWidgetProvider extends AppWidgetProvider {
+/** 4x2（可拖动缩放）待办小组件。点条目即切换完成状态。 */
+public class TodoWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
@@ -24,7 +24,17 @@ public class QuadrantWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
+        String action = intent.getAction();
+        if (WidgetCore.ACTION_TOGGLE.equals(action)) {
+            long itemId = intent.getLongExtra(WidgetCore.EXTRA_ITEM_ID, -1L);
+            if (itemId > 0) {
+                TodoStore.get(context).toggle(itemId);
+                WidgetCore.refreshAll(context);
+            }
+            return;
+        }
+        // 部分桌面在应用更新后不会主动重拉 RemoteViews，会停在空白 initialLayout 上
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
             WidgetCore.refreshAll(context);
             WidgetCore.refreshSoon(context);
             return;

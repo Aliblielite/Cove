@@ -1,4 +1,4 @@
-package com.mitodo;
+package com.cove.todo;
 
 import android.content.Context;
 import android.content.res.Configuration;

@@ -1,4 +1,4 @@
-package com.mitodo;
+package com.cove.todo;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -21,7 +21,7 @@ import java.util.List;
  */
 final class WidgetCore {
 
-    static final String ACTION_TOGGLE = "com.mitodo.action.TOGGLE";
+    static final String ACTION_TOGGLE = "com.cove.todo.action.TOGGLE";
     static final String EXTRA_WIDGET_ID = "widget_id";
     static final String EXTRA_ITEM_ID = "item_id";
 
@@ -314,7 +314,8 @@ final class WidgetCore {
                     openIntent(context, 1100 + q, TAB_QUADRANT, -1L, q));
         }
         views.setTextViewText(R.id.quad_total, total == 0
-                ? "" : context.getString(R.string.widget_quad_total, total));
+                ? "" : context.getResources().getQuantityString(
+                        R.plurals.widget_quad_total, total, total));
 
         views.setInt(R.id.quad_root, "setBackgroundResource", palette.cardRes);
         views.setTextColor(R.id.quad_title, palette.title);
@@ -343,7 +344,8 @@ final class WidgetCore {
         views.setTextViewText(R.id.notes_add, context.getString(R.string.widget_add_symbol));
         views.setTextViewText(R.id.notes_empty, context.getString(R.string.notes_empty));
         views.setTextViewText(R.id.notes_count, notes.isEmpty()
-                ? "" : context.getString(R.string.widget_notes_count, notes.size()));
+                ? "" : context.getResources().getQuantityString(
+                        R.plurals.widget_notes_count, notes.size(), notes.size()));
 
         int visible = Math.min(notes.size(),
                 capacityFor(widgetHeightDp(context, widgetId), NOTE_ROW_H));

@@ -1,4 +1,4 @@
-package com.mitodo;
+package com.cove.todo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
