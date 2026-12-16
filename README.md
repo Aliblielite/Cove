@@ -19,17 +19,17 @@
 | --- | --- |
 | <img src="docs/screenshots/app-todo-dark.png" width="240"> | <img src="docs/screenshots/app-todo-en.png" width="240"> |
 
-On the home screen — To-do, Quadrants, Notes:
+Three home-screen widgets — light and dark, side by side:
 
-<p>
-<img src="docs/screenshots/widget-todo.png" width="420">
-</p>
-<p>
-<img src="docs/screenshots/widget-quadrant.png" width="420">
-</p>
-<p>
-<img src="docs/screenshots/widget-notes.png" width="220">
-</p>
+| Light | Dark |
+| --- | --- |
+| <img src="docs/screenshots/widgets-light.png" width="480"> | <img src="docs/screenshots/widgets-dark.png" width="480"> |
+
+| Widget | Light | Dark |
+| --- | --- | --- |
+| To-do | <img src="docs/screenshots/widget-todo-light.png" width="300"> | <img src="docs/screenshots/widget-todo-dark.png" width="300"> |
+| Quadrants | <img src="docs/screenshots/widget-quadrant-light.png" width="300"> | <img src="docs/screenshots/widget-quadrant-dark.png" width="300"> |
+| Notes | <img src="docs/screenshots/widget-notes-light.png" width="150"> | <img src="docs/screenshots/widget-notes-dark.png" width="150"> |
 
 ## Why it feels different
 

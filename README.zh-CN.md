@@ -19,17 +19,17 @@
 | --- | --- |
 | <img src="docs/screenshots/app-todo-dark.png" width="240"> | <img src="docs/screenshots/app-todo-en.png" width="240"> |
 
-桌面上：待办、四象限、笔记三块组件。
+三块桌面组件，浅色与深色并排展示：
 
-<p>
-<img src="docs/screenshots/widget-todo.png" width="420">
-</p>
-<p>
-<img src="docs/screenshots/widget-quadrant.png" width="420">
-</p>
-<p>
-<img src="docs/screenshots/widget-notes.png" width="220">
-</p>
+| 浅色 | 深色 |
+| --- | --- |
+| <img src="docs/screenshots/widgets-light.png" width="480"> | <img src="docs/screenshots/widgets-dark.png" width="480"> |
+
+| 组件 | 浅色 | 深色 |
+| --- | --- | --- |
+| 待办 | <img src="docs/screenshots/widget-todo-light.png" width="300"> | <img src="docs/screenshots/widget-todo-dark.png" width="300"> |
+| 轻重缓急 | <img src="docs/screenshots/widget-quadrant-light.png" width="300"> | <img src="docs/screenshots/widget-quadrant-dark.png" width="300"> |
+| 笔记 | <img src="docs/screenshots/widget-notes-light.png" width="150"> | <img src="docs/screenshots/widget-notes-dark.png" width="150"> |
 
 ## 为什么顺手
 
