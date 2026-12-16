@@ -52,11 +52,11 @@
 
 ## 安装
 
-1. 到 [Releases](../../releases) 下载 `Cove-2.0-debug.apk`（也可以自己构建，见下）。
+1. 到 [Releases](../../releases) 下载 `Cove-2.0-release.apk`（也可以自己构建，见下）。
 2. 安装：
 
 ```powershell
-adb install -r Cove-2.0-debug.apk
+adb install -r Cove-2.0-release.apk
 ```
 
 3. 先打开一次方寸，然后长按桌面 → **微件 / 小组件** → 添加「待办」「四象限」或「笔记」。
@@ -87,9 +87,18 @@ cd Cove
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-产物：`dist/Cove-2.0-debug.apk`（首次构建会自动生成 `debug.keystore` 并复用）。
+产物：在 `build.local.ps1` 里配好发布密钥时输出 `dist/Cove-2.0-release.apk`（见下）；没配则输出 `dist/Cove-2.0-debug.apk`，用自动生成的 `debug.keystore` 签名。
 
-> 改版本号要同时改三处：`AndroidManifest.xml` 的 `versionCode`/`versionName`、`build.ps1` 的 `--version-code`/`--version-name` 与输出文件名、`install.ps1` 里的 APK 路径。
+要出发布签名包，在 `build.local.ps1` 里指向自己的 keystore —— 该文件被 git 忽略，密钥不会进仓库：
+
+```powershell
+$releaseStore     = 'C:\keys\my-release.jks'
+$releaseAlias     = 'myalias'
+$releaseStorePass = '...'
+$releaseKeyPass   = '...'
+```
+
+> 改版本号要改三处：`build.ps1` 顶部的 `$versionCode`/`$versionName`（输出文件名跟着变）、`AndroidManifest.xml` 里对应的值、`install.ps1` 里的 APK 路径。
 
 ## 项目结构
 

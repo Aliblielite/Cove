@@ -12,6 +12,14 @@ if (-not $javaHome -and $env:JAVA_HOME) { $javaHome = $env:JAVA_HOME }
 if (-not $sdk) { throw '未找到 Android SDK：设置 ANDROID_SDK_ROOT，或在 build.local.ps1 里写 $sdk = ''C:\Android\sdk''' }
 if (-not $javaHome) { throw '未找到 JDK：设置 JAVA_HOME，或在 build.local.ps1 里写 $javaHome = ''...\jdk-17''' }
 
+# 版本号（改版本只改这里）
+$versionCode = 11
+$versionName = '2.0'
+
+# 发布签名（可选）：在 build.local.ps1 里配置 $releaseStore / $releaseAlias / $releaseStorePass / $releaseKeyPass
+# 四项齐全就走 release 签名并产出 Cove-<版本>-release.apk，否则退回 debug 签名（仅本地调试用）
+$isRelease = ($releaseStore -and $releaseAlias -and $releaseStorePass -and (Test-Path $releaseStore))
+
 $buildTools = Join-Path $sdk 'build-tools\35.0.0'
 $androidJar = Join-Path $sdk 'platforms\android-35\android.jar'
 
@@ -45,8 +53,8 @@ Write-Host '[2/7] aapt2 link 生成资源 APK 与 R.java'
     --java $genDir `
     --min-sdk-version 26 `
     --target-sdk-version 34 `
-    --version-code 11 `
-    --version-name '2.0' `
+    --version-code $versionCode `
+    --version-name $versionName `
     (Join-Path $work 'res.zip')
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link 失败' }
 
@@ -80,21 +88,34 @@ Write-Host '[6/7] zipalign'
 & (Join-Path $buildTools 'zipalign.exe') -f -p 4 (Join-Path $work 'unsigned.apk') (Join-Path $work 'aligned.apk')
 if ($LASTEXITCODE -ne 0) { throw 'zipalign 失败' }
 
-Write-Host '[7/7] 签名（自动生成 debug keystore）'
-$ks = Join-Path $root 'debug.keystore'
-if (-not (Test-Path $ks)) {
-    & (Join-Path $javaHome 'bin\keytool.exe') -genkeypair -v `
-        -keystore $ks -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 `
-        -storepass android -keypass android `
-        -dname 'CN=Android Debug,O=Android,C=US' | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw 'keytool 失败' }
+$aligned = Join-Path $work 'aligned.apk'
+if ($isRelease) {
+    Write-Host '[7/7] 签名（release keystore）'
+    $keyPwd = $releaseKeyPass
+    if (-not $keyPwd) { $keyPwd = $releaseStorePass }
+    $apk = Join-Path $dist ("Cove-{0}-release.apk" -f $versionName)
+    & (Join-Path $buildTools 'apksigner.bat') sign `
+        --ks $releaseStore --ks-key-alias $releaseAlias `
+        --ks-pass "pass:$releaseStorePass" --key-pass "pass:$keyPwd" `
+        --out $apk $aligned
+    if ($LASTEXITCODE -ne 0) { throw 'apksigner 失败' }
+} else {
+    Write-Host '[7/7] 签名（自动生成 debug keystore）'
+    $ks = Join-Path $root 'debug.keystore'
+    if (-not (Test-Path $ks)) {
+        & (Join-Path $javaHome 'bin\keytool.exe') -genkeypair -v `
+            -keystore $ks -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 `
+            -storepass android -keypass android `
+            -dname 'CN=Android Debug,O=Android,C=US' | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'keytool 失败' }
+    }
+    $apk = Join-Path $dist ("Cove-{0}-debug.apk" -f $versionName)
+    & (Join-Path $buildTools 'apksigner.bat') sign `
+        --ks $ks --ks-key-alias androiddebugkey `
+        --ks-pass pass:android --key-pass pass:android `
+        --out $apk $aligned
+    if ($LASTEXITCODE -ne 0) { throw 'apksigner 失败' }
 }
-$apk = Join-Path $dist 'Cove-2.0-debug.apk'
-& (Join-Path $buildTools 'apksigner.bat') sign `
-    --ks $ks --ks-key-alias androiddebugkey `
-    --ks-pass pass:android --key-pass pass:android `
-    --out $apk (Join-Path $work 'aligned.apk')
-if ($LASTEXITCODE -ne 0) { throw 'apksigner 失败' }
 & (Join-Path $buildTools 'apksigner.bat') verify --print-certs $apk
 
 Write-Host ''

@@ -2,7 +2,9 @@
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
-$apk = Join-Path $root 'dist\Cove-2.0-debug.apk'
+# 优先装发布签名包，没有则退回 debug 包
+$apk = Join-Path $root 'dist\Cove-2.0-release.apk'
+if (-not (Test-Path $apk)) { $apk = Join-Path $root 'dist\Cove-2.0-debug.apk' }
 $adb = 'C:\Android\sdk\platform-tools\adb.exe'
 if (-not (Test-Path $adb)) { $adb = 'adb' }
 

@@ -52,11 +52,11 @@ Three home-screen widgets — light and dark, side by side:
 
 ## Install
 
-1. Grab `Cove-2.0-debug.apk` from [Releases](../../releases) (or build it yourself, below).
+1. Grab `Cove-2.0-release.apk` from [Releases](../../releases) (or build it yourself, below).
 2. Install it:
 
 ```powershell
-adb install -r Cove-2.0-debug.apk
+adb install -r Cove-2.0-release.apk
 ```
 
 3. Open Cove once, then long-press the home screen → **Widgets** → add **To-do**, **Quadrants** or **Notes**.
@@ -87,9 +87,18 @@ cd Cove
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Output: `dist/Cove-2.0-debug.apk` (a `debug.keystore` is generated on first build and reused).
+Output: `dist/Cove-2.0-release.apk` when a release keystore is configured in `build.local.ps1` (see below), otherwise `dist/Cove-2.0-debug.apk` signed with an auto-generated `debug.keystore`.
 
-> Bumping the version means three edits: `versionCode`/`versionName` in `AndroidManifest.xml`, `--version-code`/`--version-name` and the output name in `build.ps1`, and the APK path in `install.ps1`.
+To sign a release build, point `build.local.ps1` at your own keystore — it is git-ignored, so the key never lands in the repo:
+
+```powershell
+$releaseStore     = 'C:\keys\my-release.jks'
+$releaseAlias     = 'myalias'
+$releaseStorePass = '...'
+$releaseKeyPass   = '...'
+```
+
+> Bumping the version means editing `$versionCode`/`$versionName` at the top of `build.ps1` (the output name follows automatically), the matching values in `AndroidManifest.xml`, and the APK path in `install.ps1`.
 
 ## Project structure
 
